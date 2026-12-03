@@ -9,7 +9,8 @@ repository's maintainers.
   algorithm by the Korean Post-Quantum Cryptography (KpqC) Competition.
   See <https://www.ntruplus.org/> and <https://github.com/ntruplus/ntruplus>.
 - **Status:** vendored from the upstream `Reference_Implementation/` and `KAT/`
-  directories. Source file *contents* are unmodified; see the layout note below.
+  directories, with the canonical polynomial encoding checks backported from
+  [upstream commit e12445a3c8](https://github.com/ntruplus/ntruplus/commit/e12445a3c837c90e5c08254da6358c5c6f4c2b99).
 
 ## Layout note (symlink dereferencing)
 

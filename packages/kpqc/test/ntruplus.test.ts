@@ -68,6 +68,20 @@ describe.each(PARAMETER_SETS)("%s", (set) => {
     ).rejects.toThrow();
   });
 
+  it("rejects non-canonical polynomial encodings at the public API", async () => {
+    const { publicKey, secretKey } = await scheme.keygen();
+    const { ciphertext } = await scheme.encapsulate(publicKey);
+    // Every packed coefficient here is 4095, outside the canonical range.
+    const invalid = new Uint8Array(sizes.ct).fill(0xff);
+    await expect(scheme.encapsulate(invalid)).rejects.toThrow("encapsulate failed");
+    await expect(scheme.decapsulate(invalid, secretKey)).rejects.toThrow("decapsulate failed");
+    for (const offset of [0, sizes.pk]) {
+      const invalidKey = secretKey.slice();
+      invalidKey.set(invalid, offset);
+      await expect(scheme.decapsulate(ciphertext, invalidKey)).rejects.toThrow("decapsulate failed");
+    }
+  });
+
   it("does not decapsulate with a different key", async () => {
     const a = await scheme.keygen();
     const b = await scheme.keygen();
